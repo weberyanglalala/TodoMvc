@@ -57,8 +57,8 @@ public class TodosController : Controller
         var todo = new Todo
         {
             Title = request.Title,
-            CreatedAt = DateTime.Now,
-            UpdatedAt = DateTime.Now
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
         _db.Todos.Add(todo);
         await _db.SaveChangesAsync();
@@ -80,7 +80,7 @@ public class TodosController : Controller
         }
 
         todo.IsDone = !todo.IsDone;
-        todo.UpdatedAt = DateTime.Now;
+        todo.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
         return RedirectToAction(nameof(Index));
@@ -98,8 +98,8 @@ public class TodosController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        todo.DeletedAt = DateTime.Now;   // ← 軟刪除的重點
-        todo.UpdatedAt = DateTime.Now;
+        todo.DeletedAt = DateTime.UtcNow;   // ← 軟刪除的重點
+        todo.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
         return RedirectToAction(nameof(Index));
