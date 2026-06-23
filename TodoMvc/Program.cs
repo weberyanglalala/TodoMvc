@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // 1) 註冊 MVC：讓 Controller 能回傳 View
 builder.Services.AddControllersWithViews();
 
-// 2) 註冊 EF Core，使用 SQLite，資料存在專案資料夾的 todo.db
+// 2) 註冊 EF Core，使用 SQL Server
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
