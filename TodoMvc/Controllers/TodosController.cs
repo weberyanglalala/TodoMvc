@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TodoMvc.Data;
+using TodoMvc.Dtos;
 using TodoMvc.Models;
 using TodoMvc.ViewModels;
 
@@ -41,7 +42,7 @@ public class TodosController : Controller
     // POST /Todos/Create  → 新增一筆（資料來自 Modal 裡的表單）
     [HttpPost]
     [ValidateAntiForgeryToken]   // 搭配表單的防偽 token，擋掉 CSRF
-    public async Task<IActionResult> Create(Todo todo)
+    public async Task<IActionResult> Create(TodoCreateRequest request)
     {
         if (!ModelState.IsValid)
         {
@@ -60,8 +61,13 @@ public class TodosController : Controller
             return View(nameof(Index), todos);
         }
 
-        todo.CreatedAt = DateTime.Now;
-        todo.UpdatedAt = DateTime.Now;
+        // 由 DTO 映射成 Entity，內部欄位（時間戳等）一律由伺服器決定
+        var todo = new Todo
+        {
+            Title = request.Title,
+            CreatedAt = DateTime.Now,
+            UpdatedAt = DateTime.Now
+        };
         _db.Todos.Add(todo);
         await _db.SaveChangesAsync();
 
