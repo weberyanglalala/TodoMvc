@@ -73,7 +73,11 @@ public class TodosController : Controller
     public async Task<IActionResult> ToggleDone(int id)
     {
         var todo = await _db.Todos.FindAsync(id);
-        if (todo is null) return NotFound();
+        if (todo is null || todo.DeletedAt != null)
+        {
+            TempData["ErrorMessage"] = "找不到該待辦事項，可能已被刪除。";
+            return RedirectToAction(nameof(Index));
+        }
 
         todo.IsDone = !todo.IsDone;
         todo.UpdatedAt = DateTime.Now;
@@ -88,7 +92,11 @@ public class TodosController : Controller
     public async Task<IActionResult> Delete(int id)
     {
         var todo = await _db.Todos.FindAsync(id);
-        if (todo is null) return NotFound();
+        if (todo is null || todo.DeletedAt != null)
+        {
+            TempData["ErrorMessage"] = "找不到該待辦事項，可能已被刪除。";
+            return RedirectToAction(nameof(Index));
+        }
 
         todo.DeletedAt = DateTime.Now;   // ← 軟刪除的重點
         todo.UpdatedAt = DateTime.Now;
