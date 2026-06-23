@@ -12,6 +12,6 @@ public class TodoCreateRequest
     /// 待辦事項標題
     /// </summary>
     [Required(ErrorMessage = "請輸入標題")]
-    [StringLength(100, ErrorMessage = "標題不可超過 100 個字")]
+    [StringLength(10, ErrorMessage = "標題不可超過 10 個字")]
     public string Title { get; set; } = string.Empty;
 }

@@ -46,19 +46,11 @@ public class TodosController : Controller
     {
         if (!ModelState.IsValid)
         {
-            // 驗證失敗：重新撈清單，回到同一頁
-            var todos = await _db.Todos
-                .Where(t => t.DeletedAt == null)
-                .OrderByDescending(t => t.CreatedAt)
-                .Select(t => new TodoViewModel
-                {
-                    Id = t.Id,
-                    Title = t.Title,
-                    IsDone = t.IsDone,
-                    CreatedAt = t.CreatedAt
-                })
-                .ToListAsync();
-            return View(nameof(Index), todos);
+            // 驗證失敗：把錯誤訊息塞進 TempData，導回清單頁顯示（PRG 模式）
+            TempData["ErrorMessage"] = string.Join("；", ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(Index));
         }
 
         // 由 DTO 映射成 Entity，內部欄位（時間戳等）一律由伺服器決定
